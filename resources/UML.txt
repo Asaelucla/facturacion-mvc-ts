@@ -1,0 +1,21 @@
+facturacion-mvc-ts/
+├── src/
+│   ├── interfaces/
+│   │   └── iVistaFactura.ts
+│   ├── models/
+│   │   ├── Cl_mFactura.ts
+│   │   ├── Cl_mFacturaDescuento.ts
+│   │   ├── Cl_mFacturaImpuesto.ts
+│   │   └── Cl_mCaja.ts
+│   ├── views/
+│   │   └── vFactura.ts
+│   └── controllers/
+│       └── cFactura.ts
+├── sql/
+│   └── facturacion.sql
+├── dist/                  (se genera sola al ejecutar npx tsc)
+├── resources/             (carpeta para imágenes o anexos)
+├── index.html
+├── manifest.json
+├── package.json
+└── tsconfig.json

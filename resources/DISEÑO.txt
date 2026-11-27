@@ -1,0 +1,66 @@
++-----------------------------------+
+|           Cl_mFactura             |  <-- Clase Menor Base
++-----------------------------------+
+| # codigo: string                  |
+| # cliente: string                 |
+| # montoBase: number               |
++-----------------------------------+
+| + constructor(c, n, m)            |
+| + calcularTotal(): number         |
+| + getCodigo(): string             |
+| + getCliente(): string            |
++-----------------------------------+
+           ▲             ▲
+           |             |  (Herencia: extends + super)
++----------+--+   +------+------------+
+| Cl_mFactura |   | Cl_mFactura       |
+| Descuento   |   | Impuesto          |
++-------------+   +-------------------+
+| - descuento |   | - impuesto        |
+|   Pct: num  |   |   Pct: num        |
++-------------+   +-------------------+
+| + calcTotal |   | + calcTotal       |
+|   (): num   |   |   (): num         |
++-------------+   +-------------------+
+
++-----------------------------------+
+|             Cl_mCaja              |  <-- Clase Mayor (C-A-M-P-P)
++-----------------------------------+
+| - acumTotal: number = 0           |
+| - cntFacturas: number = 0         |
+| - cntDescuentos: number = 0       |
++-----------------------------------+
+| + procesar(f: Cl_mFactura): void  |
+| + totalRecaudado(): number        |
+| + promedioVenta(): number         |
+| + porcentajeDescuentos(): number  |
++-----------------------------------+
+
++-----------------------------------+
+|           iVistaFactura           |  <<interface>>
++-----------------------------------+
+| + pedirFactura(                   |
+|     alGuardar: (f: Cl_mFactura |  |
+|       null) => void               |
+|   ): void                         |
+| + mostrarResumen(texto: string):  |
+|     void                          |
++-----------------------------------+
+           ▲
+           |  (implements)
++----------+------------------------+
+|             vFactura              |
++-----------------------------------+
+| + pedirFactura(alGuardar): void   |
+| + mostrarResumen(texto): void     |
++-----------------------------------+
+
++-----------------------------------+
+|             cFactura              |  <-- Controlador (Callbacks)
++-----------------------------------+
+| - vista: iVistaFactura            |
+| - caja: Cl_mCaja                  |
++-----------------------------------+
+| + iniciar(): void                 |
+| + obtenerResumen(): string        |
++-----------------------------------+

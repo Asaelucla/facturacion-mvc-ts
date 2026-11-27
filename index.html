@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Facturación MVC — Solución Empresarial</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primario: #1e3a8a;
+      --primario-hover: #172554;
+      --exito: #0f766e;
+      --exito-hover: #115e59;
+      --neutro: #e2e8f0;
+      --texto: #0f172a;
+      --suave: #475569;
+      --borde: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .encabezado {
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--neutro);
+      padding-bottom: 14px;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primario);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: var(--primario);
+      margin-bottom: 4px;
+    }
+
+    .subtitulo {
+      font-size: 14px;
+      color: var(--suave);
+    }
+
+    .botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-principal {
+      background-color: var(--primario);
+      color: #ffffff;
+    }
+
+    .btn-principal:hover {
+      background-color: var(--primario-hover);
+    }
+
+    .btn-resumen {
+      background-color: var(--exito);
+      color: #ffffff;
+    }
+
+    .btn-resumen:hover {
+      background-color: var(--exito-hover);
+    }
+
+    .btn-limpiar {
+      background-color: var(--neutro);
+      color: var(--texto);
+    }
+
+    .btn-limpiar:hover {
+      background-color: #cbd5e1;
+    }
+
+    .panel-salida {
+      background-color: #f8fafc;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 150px;
+      white-space: pre-line;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--texto);
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <span class="etiqueta">MVC • Herencia POO • TypeScript</span>
+      <h1>Sistema de Facturación</h1>
+      <p class="subtitulo">Gestión rápida de facturas normales, con descuento e impuesto.</p>
+    </header>
+
+    <section class="botones" aria-label="Acciones de facturación">
+      <button id="btnIniciar" class="btn-principal" type="button">+ Registrar Facturas</button>
+      <button id="btnResumen" class="btn-resumen" type="button">Ver Resumen</button>
+      <button id="btnLimpiar" class="btn-limpiar" type="button">Limpiar</button>
+    </section>
+
+    <section id="salida" class="panel-salida">
+      Listo para operar. Presiona "+ Registrar Facturas" para comenzar.
+    </section>
+  </main>
+
+  <script type="module">
+    import { vFactura } from "./dist/views/vFactura.js";
+    import { cFactura } from "./dist/controllers/cFactura.js";
+
+    const vista = new vFactura();
+    const controlador = new cFactura(vista);
+
+    document.getElementById("btnIniciar").addEventListener("click", () => {
+      controlador.iniciar();
+    });
+
+    document.getElementById("btnResumen").addEventListener("click", () => {
+      vista.mostrarResumen(controlador.obtenerResumen());
+    });
+
+    document.getElementById("btnLimpiar").addEventListener("click", () => {
+      document.getElementById("salida").textContent = "Pantalla limpiada.";
+    });
+  </script>
+</body>
+</html>

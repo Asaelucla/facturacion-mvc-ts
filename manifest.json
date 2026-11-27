@@ -1,0 +1,9 @@
+{
+  "name": "Facturación MVC Pro",
+  "short_name": "Facturación",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#1e3a8a",
+  "description": "Sistema de facturación modular con herencia POO y patrón MVC"
+}

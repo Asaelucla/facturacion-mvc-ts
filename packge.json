@@ -1,0 +1,13 @@
+{
+  "name": "facturacion-mvc-ts",
+  "version": "1.0.0",
+  "description": "Sistema de facturación con Herencia, Polimorfismo y MVC en TypeScript",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
